@@ -80,9 +80,7 @@ h3,[style*="Syne"]:not(h1):not(h2):not(blockquote){hyphens:auto}
   .nav-opt{display:none}
   header nav{padding:10px 16px !important}
   #top > div{padding:32px 16px 40px !important;gap:28px !important}
-  .hero-left{display:contents !important}
-  .hero-left > *{flex:1 1 100%;order:3}
-  .hero-left > *:first-child{order:1}
+  .hero-left{flex:1 1 100% !important}
   .hero-bild{order:2;flex:1 1 100% !important;max-width:100% !important;margin-top:0 !important;border-radius:20px !important}
   #angebot,#begriffe,#kontakt{padding:44px 16px !important}
   #projekte > div,#ueber > div{padding:44px 16px !important}
@@ -104,3 +102,5 @@ h3,[style*="Syne"]:not(h1):not(h2):not(blockquote){hyphens:auto}
   main > div:first-child img{max-width:200px !important;flex:0 1 200px !important}
   footer a{display:inline-block;padding:10px 0}
 }
+
+@media (max-width: 640px){.hero-box{order:3}.hero-left{order:1}}

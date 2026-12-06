@@ -33,7 +33,9 @@ permalink: index.html
 <h1 style="margin: 0px; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(40px, 7vw, 84px); line-height: 1; letter-spacing: -0.03em;">{{ startseite.hero.titel_anfang }} <span style="color: rgb(45, 95, 212);">{{ startseite.hero.titel_hervorgehoben }}</span> {{ startseite.hero.titel_ende }}</h1>
 <p style="margin: 0px; font-size: 20px; line-height: 32px; color: rgb(42, 47, 58); max-width: 680px;">{{ startseite.hero.text }}</p>
 </div>
-<div style="background: rgba(255, 255, 255, 0.9); border: 1px solid rgb(255, 255, 255); border-radius: 28px; padding: 24px; box-shadow: rgba(45, 95, 212, 0.14) 0px 24px 56px; display: flex; flex-direction: column; gap: 20px; max-width: 820px;">
+</div>
+<img class="hero-bild" src="{{ startseite.hero.bild }}" alt="{{ startseite.hero.bild_beschreibung }}" style="flex: 1 1 380px; min-width: 0; max-width: 520px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; box-shadow: 0 24px 56px rgba(45,95,212,0.18); margin-top: 12px;">
+<div class="hero-box" style="flex: 1 1 100%; background: rgba(255, 255, 255, 0.9); border: 1px solid rgb(255, 255, 255); border-radius: 28px; padding: 24px; box-shadow: rgba(45, 95, 212, 0.14) 0px 24px 56px; display: flex; flex-direction: column; gap: 20px; width: 100%; box-sizing: border-box;">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;">
 <span style="font-family: Syne, sans-serif; font-weight: 700; font-size: 22px;">{{ startseite.hero.frage }}</span>
 <div aria-label="Einstieg wählen" data-off="font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 600; min-height: 44px; padding: 0px 18px; border: 0px; border-radius: 12px; cursor: pointer; background: transparent; color: rgb(14, 14, 14);" data-on="font-style: inherit; font-variant: inherit; font-stretch: inherit; font-size: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 600; min-height: 44px; padding: 0px 18px; border: 0px; border-radius: 12px; cursor: pointer; background: rgb(45, 95, 212); color: rgb(244, 248, 255);" role="group" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border: 1px solid rgb(195, 210, 238); border-radius: 18px; background: rgb(247, 250, 255);">
@@ -54,8 +56,6 @@ permalink: index.html
 </div>
 </div>
 </div>
-</div>
-<img class="hero-bild" src="{{ startseite.hero.bild }}" alt="{{ startseite.hero.bild_beschreibung }}" style="flex: 1 1 380px; min-width: 0; max-width: 520px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; box-shadow: 0 24px 56px rgba(45,95,212,0.18); margin-top: 12px;">
 </div>
 </section>
 <section id="angebot" style="max-width: 1120px; margin: 0px auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 32px; position: relative;">
