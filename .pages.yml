@@ -381,6 +381,9 @@ content:
     - name: erklaerung
       label: Erklärung unter der Skizze
       type: text
+    - name: wisch_hinweis
+      label: Hinweis auf dem Handy über den Grafiken
+      type: string
   - name: skizze_chatbot
     label: 'Skizze 3: Chatbot'
     type: object

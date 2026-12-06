@@ -18,17 +18,17 @@ permalink: index.html
 <span aria-hidden="true" style='font-family: "IBM Plex Mono", monospace; color: rgb(45, 95, 212);'>[-]</span>
 <span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 20px;">how to ai</span>
 </a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-weight: 500;"><a class="navlink" href="#angebot">{{ startseite.navigation.angebot }}</a>
-<a class="navlink" href="#projekte">{{ startseite.navigation.projekte }}</a>
-<a class="navlink" href="ki-basics.html">{{ startseite.navigation.skizzen }}</a>
-<a class="navlink" href="#ueber">{{ startseite.navigation.ueber }}</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-weight: 500;"><a class="navlink nav-opt" href="#angebot">{{ startseite.navigation.angebot }}</a>
+<a class="navlink nav-opt" href="#projekte">{{ startseite.navigation.projekte }}</a>
+<a class="navlink nav-opt" href="ki-basics.html">{{ startseite.navigation.skizzen }}</a>
+<a class="navlink nav-opt" href="#ueber">{{ startseite.navigation.ueber }}</a>
 <a href="#kontakt" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0px 18px; border-radius: 14px; background: rgb(45, 95, 212); color: rgb(244, 248, 255); text-decoration: none; font-weight: 600;">{{ startseite.navigation.kontakt }}</a>
 </div>
 </nav>
 </header>
 <section id="top" style="background: radial-gradient(50% 60% at 80% 10%, rgba(91, 140, 255, 0.35), rgba(91, 140, 255, 0) 70%), radial-gradient(40% 50% at 5% 90%, rgba(191, 219, 254, 0.9), rgba(191, 219, 254, 0) 70%), rgb(238, 243, 251);">
 <div style="max-width: 1120px; margin: 0px auto; padding: 72px 24px 64px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 48px;">
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 40px;">
+<div class="hero-left" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 40px;">
 <div style="display: flex; flex-direction: column; gap: 20px; max-width: 820px;">
 <h1 style="margin: 0px; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(40px, 7vw, 84px); line-height: 1; letter-spacing: -0.03em;">{{ startseite.hero.titel_anfang }} <span style="color: rgb(45, 95, 212);">{{ startseite.hero.titel_hervorgehoben }}</span> {{ startseite.hero.titel_ende }}</h1>
 <p style="margin: 0px; font-size: 20px; line-height: 32px; color: rgb(42, 47, 58); max-width: 680px;">{{ startseite.hero.text }}</p>
@@ -55,7 +55,7 @@ permalink: index.html
 </div>
 </div>
 </div>
-<img src="{{ startseite.hero.bild }}" alt="{{ startseite.hero.bild_beschreibung }}" style="flex: 1 1 380px; min-width: 0; max-width: 520px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; box-shadow: 0 24px 56px rgba(45,95,212,0.18); margin-top: 12px;">
+<img class="hero-bild" src="{{ startseite.hero.bild }}" alt="{{ startseite.hero.bild_beschreibung }}" style="flex: 1 1 380px; min-width: 0; max-width: 520px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; box-shadow: 0 24px 56px rgba(45,95,212,0.18); margin-top: 12px;">
 </div>
 </section>
 <section id="angebot" style="max-width: 1120px; margin: 0px auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 32px; position: relative;">

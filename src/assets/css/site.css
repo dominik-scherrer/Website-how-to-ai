@@ -34,3 +34,33 @@ a{color:#2d5fd4}a:hover{color:#0e0e0e}
 .nz{opacity:var(--zo);transform-box:fill-box;transform-origin:center;animation:var(--za) .45s cubic-bezier(.2,.7,.2,1) both}
 .n1{animation-delay:1.1s}
 @media (prefers-reduced-motion: reduce){.karte,.balken{transition:none}.weg{animation:none}.nz{animation:none !important}}
+
+/* Lange Wörter in Titeln umbrechen statt über den Rand laufen */
+h1,h2,h3,blockquote,[style*="Syne"]{overflow-wrap:break-word}
+h3,[style*="Syne"]:not(h1):not(h2):not(blockquote){hyphens:auto}
+.balken + span{white-space:nowrap}
+.wisch-hinweis{display:none;font-size:14px;line-height:22px;font-weight:600;color:#2d5fd4}
+
+/* Handy und schmale Fenster */
+@media (max-width: 640px){
+  .nav-opt{display:none}
+  header nav{padding:10px 16px !important}
+  #top > div{padding:32px 16px 40px !important;gap:28px !important}
+  .hero-left{display:contents !important}
+  .hero-left > *{flex:1 1 100%;order:3}
+  .hero-left > *:first-child{order:1}
+  .hero-bild{order:2;flex:1 1 100% !important;max-width:100% !important;margin-top:0 !important;border-radius:20px !important}
+  #angebot,#begriffe,#kontakt{padding:44px 16px !important}
+  #projekte > div,#ueber > div{padding:44px 16px !important}
+  #ueber [style*="aspect-ratio: 4 / 5"]{max-width:200px !important;flex:0 1 200px !important}
+  h3[style*="font-size: 30px"],span[style*="Syne"][style*="font-size: 30px"]{font-size:22px !important;line-height:28px !important}
+  blockquote{font-size:20px !important;line-height:28px !important;padding:16px 18px !important}
+  main{padding:28px 16px 40px !important;gap:28px !important}
+  main > section{padding:24px 16px !important}
+  h2[style*="font-size: 48px"]{font-size:34px !important;line-height:40px !important}
+  section[aria-labelledby="s1"] p[style*="font-size: 40px"]{font-size:30px !important;line-height:38px !important}
+  span[style*="Syne"][style*="font-size: 26px"]{font-size:20px !important;line-height:26px !important}
+  .wisch-hinweis{display:block}
+  main > div:first-child img{max-width:200px !important;flex:0 1 200px !important}
+  footer a{display:inline-block;padding:10px 0}
+}
