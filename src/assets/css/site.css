@@ -45,7 +45,8 @@ h3,[style*="Syne"]:not(h1):not(h2):not(blockquote){hyphens:auto}
 .d2-schalter{display:flex;flex-wrap:nowrap}
 .d2-schalter button{flex:1 1 0;padding:8px 6px;font-size:14px;white-space:nowrap}
 .demo-chips{flex-wrap:nowrap}
-.demo-chips button{flex:1 1 0;padding:8px 4px;white-space:nowrap}
+.demo-chips{gap:6px}
+.demo-chips button{flex:1 1 0;min-width:0;padding:8px 2px;font-size:14px;white-space:nowrap}
 .d2-nutz{display:flex;flex-direction:column;gap:6px}
 .d2-beschr{display:flex;justify-content:space-between;gap:12px}
 .d2-schalter button,.demo-chips button,.d2-nav button{font:600 15px/20px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border:2px solid #0e0e0e;border-radius:999px;background:#fff;color:#0e0e0e;cursor:pointer}
