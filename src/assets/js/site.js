@@ -93,5 +93,20 @@
     var btn = ev.target.closest ? ev.target.closest('[data-demo]') : null;
     if (!btn) return;
     $$('[data-demo-panel]').forEach(function (p) { p.hidden = p.dataset.demoPanel !== btn.dataset.demo; });
+    $$('.demo-chips [data-demo]').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.demo === btn.dataset.demo ? 'true' : 'false'); });
   });
+
+  // KI-Basics, Skizze 2 auf dem Handy: Etappe für Etappe
+  var d2 = document.querySelector('[data-d2]');
+  if (d2) {
+    var fall = 'lab', schritt = 1;
+    var zeige = function () {
+      $$('[data-d2-panel]', d2).forEach(function (p) { p.hidden = p.dataset.d2Panel !== fall + '-' + schritt; });
+      $$('[data-d2-kopf]', d2).forEach(function (p) { p.hidden = p.dataset.d2Kopf !== fall; });
+      $$('[data-d2-fall]', d2).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.d2Fall === fall ? 'true' : 'false'); });
+      $$('[data-d2-schritt]', d2).forEach(function (b) { b.disabled = schritt + Number(b.dataset.d2Schritt) < 1 || schritt + Number(b.dataset.d2Schritt) > 4; });
+    };
+    $$('[data-d2-fall]', d2).forEach(function (b) { b.addEventListener('click', function () { fall = b.dataset.d2Fall; zeige(); }); });
+    $$('[data-d2-schritt]', d2).forEach(function (b) { b.addEventListener('click', function () { schritt += Number(b.dataset.d2Schritt); zeige(); }); });
+  }
 })();

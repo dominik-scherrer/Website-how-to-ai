@@ -381,8 +381,17 @@ content:
     - name: erklaerung
       label: Erklärung unter der Skizze
       type: text
-    - name: wisch_hinweis
-      label: Hinweis auf dem Handy über den Grafiken
+    - name: schalter_entwickler
+      label: Handy, Schalter links
+      type: string
+    - name: schalter_hoster
+      label: Handy, Schalter rechts
+      type: string
+    - name: weiter
+      label: Handy, Knopf «Weiter»
+      type: string
+    - name: zurueck
+      label: Handy, Knopf «Zurück»
       type: string
   - name: skizze_chatbot
     label: 'Skizze 3: Chatbot'
@@ -393,6 +402,9 @@ content:
       type: string
     - name: hinweis
       label: Hinweis unter dem Titel
+      type: string
+    - name: chip_llm
+      label: Handy, Knopf für das Sprachmodell
       type: string
 - name: grafik_texte
   label: Texte in den Grafiken
