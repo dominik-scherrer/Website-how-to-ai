@@ -53,6 +53,12 @@ content:
     - name: text
       label: Einleitung
       type: text
+    - name: bild
+      label: Bild neben dem Titel
+      type: image
+    - name: bild_beschreibung
+      label: Bildbeschreibung für Screenreader
+      type: string
     - name: frage
       label: Frage über dem Schalter
       type: string

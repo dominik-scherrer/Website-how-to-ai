@@ -12,6 +12,8 @@ hero:
   titel_hervorgehoben: einfache
   titel_ende: Teil.
   text: Eine schöne KI-Demo wird heute mit Tools wie Claude und Codex schnell erstellt. Doch die eigentlichen Herausforderungen kommen erst danach. Damit KI-Systeme auch produktiv genutzt werden, braucht es ein sauberes Vorgehen. Sonst wird aus einem schönen Prototypen schnell ein grosser Haufen voller AI-Slop und verursacht in erster Linie hohe Kosten und wenig Nutzen.
+  bild: assets/img/illustration-projekt.jpg
+  bild_beschreibung: 'Illustration: Dominik zeigt zwei Personen eine Kurve, die eine gestrichelte Linie überschreitet'
   frage: Suchst du Unterstützung?
   orientierung:
     knopf: Ich verstehe zu wenig von KI
