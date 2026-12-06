@@ -1,0 +1,68 @@
+name: Deploy auf Infomaniak
+
+# Lädt den Ordner site/ auf das Infomaniak-Hosting, sobald sich auf main etwas daran ändert.
+# Einrichtung der Zugangsdaten: siehe README.md, Abschnitt «Deployment».
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-infomaniak
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      LFTP_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+      # ftp = FTP mit erzwungener TLS-Verschlüsselung (Standard), sftp = SFTP über SSH
+      DEPLOY_PROTOCOL: ${{ vars.DEPLOY_PROTOCOL || 'ftp' }}
+      # Zielordner auf dem Server, relativ zum Startordner des FTP-Kontos
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '.' }}
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Zugangsdaten prüfen
+        id: config
+        run: |
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::notice::Deployment übersprungen: Die Secrets DEPLOY_HOST, DEPLOY_USER und DEPLOY_PASSWORD sind noch nicht gesetzt."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: lftp installieren
+        if: steps.config.outputs.ready == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: site/ hochladen
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          case "$DEPLOY_PROTOCOL" in
+            ftp|sftp) ;;
+            *) echo "::error::DEPLOY_PROTOCOL muss ftp oder sftp sein."; exit 1 ;;
+          esac
+          lftp -c "
+            set cmd:fail-exit yes;
+            set net:max-retries 2;
+            set net:timeout 30;
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate yes;
+            set sftp:auto-confirm yes;
+            open --env-password -u \"$DEPLOY_USER\" \"$DEPLOY_PROTOCOL://$DEPLOY_HOST\";
+            mirror --reverse --verbose --parallel=4 site/ \"$DEPLOY_PATH\";
+          "
