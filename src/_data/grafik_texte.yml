@@ -1,0 +1,90 @@
+zufall:
+  heute_gehe_ich_nach: Heute gehe ich nach
+  wuerfeln: Würfeln
+  immer_das_wahrscheinlichste_wort: Immer das wahrscheinlichste Wort
+  berlin: Berlin
+  t_40: 40 %
+  fuer_eine_konferenz: ↳ … für eine Konferenz.
+  paris: Paris
+  t_30: 30 %
+  und_besuche_den_eiffelturm: ↳ … und besuche den Eiffelturm.
+  zuerich: Zürich
+  t_18: 18 %
+  und_springe_in_den_see: ↳ … und springe in den See.
+  hause: Hause
+  t_12: 12 %
+  und_freue_mich_auf_mein: ↳ … und freue mich auf mein eigenes Bett.
+daten:
+  training_v1: Training V1
+  daten: Daten
+  modell_trainieren: Modell trainieren
+  heute_gehe: Heute gehe
+  ich_nach_hause: ich nach Hause.
+  trainingsprozess: Trainingsprozess
+  nutzung_v1: Nutzung V1
+  viele_eingaben: viele Eingaben
+  antworten: Antworten
+  modell_v1_ist_fertig: Modell V1 ist fertig
+  training_v2: Training V2
+  mehr_daten: mehr Daten
+  ich_gehe_heute: Ich gehe heute
+  nach_paris: nach Paris.
+  nutzung_v2: Nutzung V2
+  modell_v2_ist_fertig: Modell V2 ist fertig
+  eingaben_und_antworten_werden_gespeichert: Eingaben und Antworten werden gespeichert
+  und_so_weiter_training_v3: '↓ und so weiter: Training V3'
+  kopie_von_modell_v1: Kopie von Modell V1
+  kopie_von_modell_v2: Kopie von Modell V2
+chatbot:
+  die_anwendung: die Anwendung
+  rag: RAG
+  flyer: Flyer
+  spesenreglement: Spesenreglement
+  kap_4_2: Kap. 4.2
+  chat: chat
+  agent: Agent
+  wie_viel_spesen_gibt_es: Wie viel Spesen gibt es bei uns für ein Mittagessen?
+  ueblich_sind_chf_30_pro: Üblich sind CHF 30 pro Mahlzeit.
+  klingt_plausibel_ist_aber_geraten: Klingt plausibel, ist aber geraten. Das Modell kennt euer Reglement nicht. Das nennt man Halluzination.
+  mistral_x: Mistral X ▾
+  llm: ↑ LLM
+  tool: Tool
+  mcp: MCP
+  mail: ✉ Mail
+  sprachmodell_llm: Sprachmodell (LLM)
+  das_modell_hinter_dem_chat: Das Modell hinter dem Chat. Es hat aus sehr viel Text gelernt, welches Wort wahrscheinlich als nächstes kommt. Welches Modell antwortet, lässt sich oft auswählen.
+  worauf_achten: worauf achten
+  es_weiss_nichts_ueber_deine: Es weiss nichts über deine Organisation, solange du es ihm nicht mitgibst.
+  spesenreglement_kap_4_2: 'Spesenreglement, Kap. 4.2:'
+  fuer_ein_mittagessen_werden_pauschal: «Für ein Mittagessen werden pauschal CHF 25 vergütet.»
+  laut_spesenreglement_kapitel_4_2: Laut Spesenreglement, Kapitel 4.2, sind es pauschal CHF 25.
+  die_stelle_aus_dem_dokument: Die Stelle aus dem Dokument wird vor der Antwort in den Chat eingefügt. Das Modell liest sie mit.
+  das_modell_bekommt_vor_der: Das Modell bekommt vor der Antwort die passenden Stellen aus euren eigenen Dokumenten vorgelegt.
+  die_qualitaet_haengt_an_der: Die Qualität hängt an der Suche. Findet sie die falsche Stelle, antwortet das Modell überzeugend am Thema vorbei.
+  was_sind_8_1_von: Was sind 8.1 % von CHF 4'350?
+  rechner: 'Rechner:'
+  t_4350_0_081: 4350 × 0.081
+  ergebnis: 'Ergebnis:'
+  t_352_35: '352.35'
+  das_sind_chf_352_35: Das sind CHF 352.35.
+  das_modell_schreibt_die_rechnung: Das Modell schreibt die Rechnung, der Rechner liefert das Ergebnis.
+  ein_werkzeug_das_das_modell: Ein Werkzeug, das das Modell aufrufen kann, statt selbst zu raten. Rechnen kann ein Taschenrechner besser als ein Sprachmodell.
+  das_modell_entscheidet_selbst_wann: Das Modell entscheidet selbst, wann es ein Werkzeug nimmt. Teste, ob es das zuverlässig tut.
+  hat_frau_meier_auf_meine: Hat Frau Meier auf meine Mail geantwortet?
+  mail_suche: 'Mail, Suche:'
+  von_meier_ungelesen: von Meier, ungelesen
+  t_1_mail_heute_09_14: '1 Mail, heute 09:14: «Donnerstag passt mir gut.»'
+  ja_heute_um_09_14: Ja, heute um 09:14. Ihr passt der Donnerstag.
+  ohne_diesen_anschluss_sieht_das: Ohne diesen Anschluss sieht das Modell dein Postfach nicht.
+  ein_standard_ueber_den_ki: Ein Standard, über den KI-Assistenten an Programme und Daten angeschlossen werden. Eine Art Steckdose für KI.
+  jede_steckdose_ist_auch_ein: Jede Steckdose ist auch ein Zugang. Berechtigungen gehören von Anfang an dazu.
+  finde_einen_termin_mit_frau: Finde einen Termin mit Frau Meier und rechne die Reisespesen aus.
+  mail_2: 'Mail:'
+  donnerstag_14_uhr_in_bern: «Donnerstag, 14 Uhr in Bern passt mir.»
+  spesenreglement_kap_3_1: 'Spesenreglement, Kap. 3.1:'
+  bahnreisen_2_klasse_halbtax: «Bahnreisen 2. Klasse, Halbtax.»
+  t_2_30_50_61_00: 2 × 30.50 = 61.00
+  donnerstag_um_14_uhr_passt: Donnerstag um 14 Uhr passt. Die Spesen betragen CHF 61.
+  mehrere_schritte_und_werkzeuge_hintereinan: Mehrere Schritte und Werkzeuge hintereinander, ohne dass du dazwischen eingreifst.
+  ein_modell_das_nicht_nur: Ein Modell, das nicht nur antwortet, sondern selbst Schritte plant und Werkzeuge benutzt.
+  klar_festlegen_was_der_agent: Klar festlegen, was der Agent darf, und jeden schreibenden Schritt protokollieren.

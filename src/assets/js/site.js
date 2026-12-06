@@ -41,7 +41,7 @@
     send.addEventListener('click', function () {
       var val = function (id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; };
       var body = val('idee') + '\n\n' + val('name') + '\n' + val('mail');
-      window.location.href = 'mailto:dominik@how-to-ai.ch?subject=' + encodeURIComponent('Kaffee und KI') + '&body=' + encodeURIComponent(body);
+      window.location.href = 'mailto:' + (send.dataset.mail || 'dominik@how-to-ai.ch') + '?subject=' + encodeURIComponent('Kaffee und KI') + '&body=' + encodeURIComponent(body);
     });
   }
 

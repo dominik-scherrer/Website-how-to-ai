@@ -1,0 +1,126 @@
+seo:
+  titel: how to ai · Dominik Scherrer
+  beschreibung: 'KI-Beratung aus Zürich: Orientierung für Entscheide und Begleitung von KI-Projekten vom Pilot bis in den Betrieb.'
+navigation:
+  angebot: Angebot
+  projekte: Projekte
+  skizzen: KI in a Nutshell
+  ueber: Über mich
+  kontakt: Kontakt
+hero:
+  titel_anfang: Der Pilot war der
+  titel_hervorgehoben: einfache
+  titel_ende: Teil.
+  text: Eine schöne KI-Demo wird heute mit Tools wie Claude und Codex schnell erstellt. Doch die eigentlichen Herausforderungen kommen erst danach. Damit KI-Systeme auch produktiv genutzt werden, braucht es ein sauberes Vorgehen. Sonst wird aus einem schönen Prototypen schnell ein grosser Haufen voller AI-Slop und verursacht in erster Linie hohe Kosten und wenig Nutzen.
+  frage: Suchst du Unterstützung?
+  orientierung:
+    knopf: Ich verstehe zu wenig von KI
+    text: KI ist überall und die vielen Fachbegriffe können einen schnell überfordern. Keine Angst, die meisten Personen, die dir im Marketing-Lingo viel versprechen, haben auch erst einen Bruchteil verstanden. Wichtiger ist, dass man sich mit den wichtigsten Begriffen orientieren kann. Ich unterstütze dich gerne. Einige einfache und intuitive Erklärungen findest du auf der verlinkten Seite.
+    link: KI-Konzepte
+  projekt:
+    knopf: Ich habe ein Projekt aber weiss nicht wie ich vorgehen soll
+    text: 'Du hast eine Idee oder schon einen Pilot. Ich baue mit dir den Weg in den Betrieb: Messgrössen, Zielarchitektur, Datenschutz und Beschaffung. Keine Papiere für die Schublade.'
+    link_projekte: Projekte ansehen
+    link_kontakt: Erzähl mir von deinem Projekt
+angebot:
+  titel: Was ich anbieten kann
+  einladung_bild: assets/img/illustration-kaffee.jpg
+  einladung_stichwort: Interesse
+  einladung_text: Ich bin immer neugierig, was andere mit KI machen, und tausche mich gern bei einem Kaffee über deine Fragen und Ideen aus.
+  orientierung:
+    titel: Orientierung geben
+    text: Mir ist es ein Anliegen, dass andere Menschen KI besser verstehen können. Es geht dabei nicht darum, wie man ChatGPT benutzt, sondern eine Intuition für KI aufzubauen.
+    punkte:
+    - stichwort: Realitätscheck
+      text: Braucht meine Idee überhaupt KI oder komme ich mit einem anderen Weg schneller und günstiger ans Ziel.
+    - stichwort: Workshop
+      text: Für alle, die etwas tiefer verstehen wollen, wie genau KI funktioniert.
+    - stichwort: Referat
+      text: Ein stufengerechter Input für deine Veranstaltung.
+  projekte:
+    titel: Projekte umsetzen
+    text: Ich übernehme Projektleitungen oder unterstütze als Fachexperte bei Methodik und Umsetzung von KI-Projekten.
+    punkte:
+    - stichwort: Sinnvolle Piloten
+      text: Mit einem Piloten erhältst du einen ersten Eindruck zu einer konkreten Fragestellung. Ausserdem finden wir gemeinsam heraus, auf welche Themen in der Umsetzung ein besonderes Augenmerk gelegt werden muss.
+    - stichwort: Zielarchitektur
+      text: Welche Komponenten werden benötigt, was ist die Rolle von KI und wie interagiert sie mit anderen Systemen.
+    - stichwort: Weg in den Betrieb
+      text: Datenschutz, Realisierung, Integration und Qualitätssicherung
+projekte:
+  titel_anfang: Einige meiner
+  titel_hervorgehoben: Erfahrungen
+  liste:
+  - kurztitel: Arbeitszeitkontrolle mit KI
+    titel: Arbeitszeitkontrolle mit KI
+    rolle: KI-Experte und stellvertretender Projektleiter
+    text: Die Kontrolle von Arbeitszeitrapporten ist Fleissarsbeit. Für die Arbeitsinspektorate mehrerer Kantone habe ich das Konzept entwickelt, wie dieser Prozess mit der Unterstützung von KI teilautomatisiert werden kann. Das Konzept wurde vom Steueruungsausschuss gutgeheissen und nun darf ich die Umsetzung begleiten.
+    etappen:
+    - Idee
+    - Pilot
+    - Studie
+    - Beschaffung
+    - Betrieb
+    aktuelle_etappe: 4
+  - kurztitel: Transkription für Einvernahmen und Ermittlungen
+    titel: Transkription für Einvernahmen und Ermittlungen
+    rolle: Projektstudie und Datenschutzkonzept
+    text: Anforderungen in Workshops erhoben, den Rahmen für den Datenschutz geklärt und Lösungsvarianten für einen zentralen Transkriptionsdienst erarbeitet.
+    etappen:
+    - Idee
+    - Studie
+    - Umsetzung
+    - Betrieb
+    aktuelle_etappe: 3
+  - kurztitel: Firmeninterne KI-Plattform für ein Beratungsunternehmen
+    titel: KI-Plattform für ein Beratungsunternehmen
+    rolle: Aufbau und Weiterentwicklung
+    text: Auch eine Beratungsfirma muss sich im Zeitalter von KI neu erfinden. Die Grundlage dazu ist eine solide KI Infrastruktur. Für CSI Consulting baute ich eine KI Plattform auf, die Zugang zu KI Modellen in der Schweiz, in der EU oder international ermöglicht. Zusätzlich entwickelte ich mit einem Kernteam Applikationen unter anderem zur effizienten Erstellung von Offerten inklusive Leistungskatalog und ausformuliertem Vorgehensvorschlag.
+    etappen:
+    - Idee
+    - Prototyp
+    - Plattform
+    - Betrieb
+    aktuelle_etappe: 4
+  - kurztitel: öffentliche Auftritte
+    titel: Man kann nicht einfach «die KI» kaufen
+    rolle: Referent, IT-Beschaffungskonferenz 2026
+    text: Was man bei einer KI-Lösung eigentlich beschafft, warum ein KI-System eher ein Prozess als ein Produkt ist und welche Fragen vor der Ausschreibung geklärt sein müssen.
+    etappen: []
+    aktuelle_etappe: 0
+  knopf_zurueck: Zurück
+  knopf_weiter: Nächstes Projekt
+skizzen:
+  titel: KI in a Nutshell
+  text: Die meisten KI-Begriffe lassen sich mit ein paar Strichen erklären. Drei Skizzen zum Ausprobieren, so wie ich sie am Whiteboard zeichne.
+  karte_1:
+    titel: Warum sagen alle, KI ist nicht vorhersehbar?
+    text: Wie ein Sprachmodell text generiert. Und warum ein einziges Wort den ganzen Satz in eine andere Richtung lenkt.
+  link: Mehr erfahren →
+  karte_2:
+    titel: Wie sicher sind meine Daten?
+    text: Warum KI nicht immer bedeutet, dass auf den eigenen Daten trainiert wird.
+  karte_3:
+    titel: Was steckt hinter einem Chatbot?
+    text: Die Begriffe LLM, RAG, Tool, MCP und Agent in einem Bild.
+ueber:
+  foto: assets/img/dominik-scherrer.jpg
+  titel: Hallo, ich bin Dominik.
+  text: Eigentlich komme ich aus der Unternehmensführung. KI hat mich aber so fasziniert, dass ich dafür an der Fachhochschule Nordwestschweiz noch einmal die Schulbank gedrückt habe. Schliesslich wollte ich die Technologie von Grund auf verstehen. Ich demonstriere meine Kompetenzen täglich in anspruchsvollen Projekten für Polizeien, die Justiz und weitere Organisationen.
+  zitat: «KI Agenten können viele Aufgaben erledigen. Verantwortung übernehmen kann aber nur ein Mensch.»
+  ausbildung:
+  - M.A. Unternehmensführung, Universität St. Gallen
+  - BSc Data Science & AI, FHNW
+kontakt:
+  titel: Lust auf einen Kaffee? ☕
+  text: 'Mich nimmt es Wunder, was du gerne mit KI erreichen möchtest.
+
+    Es gibt keine versteckten Kosten, ich bin von Natur aus neugierig 😉'
+  feld_nachricht: Was geht dir durch den Kopf?
+  feld_name: Name
+  feld_kontakt: E-Mail oder Telefon
+  knopf: Abschicken
+  email: dominik@how-to-ai.ch
+fusszeile:
+  ort: · Zürich, Schweiz
+  impressum: Impressum
