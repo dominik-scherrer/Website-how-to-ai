@@ -66,12 +66,13 @@ Einstellungen in GitHub unter *Settings → Secrets and variables → Actions*:
 | Secret | `DEPLOY_HOST` | Servername aus dem Infomaniak Manager (Bereich FTP/SSH des Hostings) |
 | Secret | `DEPLOY_USER` | Benutzername des FTP-Kontos |
 | Secret | `DEPLOY_PASSWORD` | Passwort des FTP-Kontos |
-| Variable (optional) | `DEPLOY_PROTOCOL` | `ftp` (Standard, mit erzwungener TLS-Verschlüsselung) oder `sftp` |
+| Variable (optional) | `DEPLOY_PROTOCOL` | `ftp` (Standard, mit erzwungener TLS-Verschlüsselung), `sftp` oder `ftp-unverschluesselt` |
 | Variable (optional) | `DEPLOY_PATH` | Zielordner relativ zum Startordner des FTP-Kontos, Standard `.` |
 
 Hinweise:
 
 - Der Upload überschreibt geänderte Dateien, löscht auf dem Server aber nichts. Entfernte Dateien müssen von Hand gelöscht werden.
 - Mit `ftp` wird das Zertifikat des Servers geprüft. Als `DEPLOY_HOST` darum den Servernamen von Infomaniak verwenden, nicht die eigene Domain oder eine IP-Adresse.
+- `ftp-unverschluesselt` überträgt Passwort und Dateien im Klartext. Nur verwenden, wenn das Hosting weder TLS noch SFTP anbietet, und dann mit einem eigenen FTP-Konto, das für nichts anderes gebraucht wird.
 - Mit `sftp` wird der Host-Schlüssel beim ersten Verbinden ohne Prüfung akzeptiert.
 - Der Upload lässt sich unter *Actions → Deploy auf Infomaniak → Run workflow* auch von Hand starten.
