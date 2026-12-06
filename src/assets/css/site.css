@@ -43,14 +43,14 @@ h3,[style*="Syne"]:not(h1):not(h2):not(blockquote){hyphens:auto}
 .d2m{flex-direction:column;gap:14px}
 .d2-schalter,.demo-chips{gap:8px;flex-wrap:wrap}
 .d2-schalter{display:flex;flex-wrap:nowrap}
-.d2-schalter button{flex:1 1 0;padding:8px 6px;font-size:14px;white-space:nowrap}
 .demo-chips{flex-wrap:nowrap}
 .demo-chips{gap:6px}
-.demo-chips button{flex:1 1 0;min-width:0;padding:8px 2px;font-size:14px;white-space:nowrap}
 .d2-nutz{display:flex;flex-direction:column;gap:6px}
 .d2-beschr{display:flex;justify-content:space-between;gap:12px}
 .d2-schalter button,.demo-chips button,.d2-nav button{font:600 15px/20px "IBM Plex Sans",sans-serif;min-height:44px;padding:8px 14px;border:2px solid #0e0e0e;border-radius:999px;background:#fff;color:#0e0e0e;cursor:pointer}
 .d2-schalter button[aria-pressed="true"],.demo-chips button[aria-pressed="true"]{background:#2d5fd4;border-color:#2d5fd4;color:#fff}
+.demo-chips > button{flex:1 1 0;min-width:0;padding:8px 2px;font-size:14px;white-space:nowrap}
+.d2-schalter > button{flex:1 1 0;padding:8px 6px;font-size:14px;white-space:nowrap}
 .d2-nav button:disabled{opacity:.35;cursor:default}
 .d2-fall{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:22px;color:#4c5468}
 .d2-fall[hidden]{display:none}
