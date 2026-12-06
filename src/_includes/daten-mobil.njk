@@ -1,0 +1,60 @@
+{# Skizze 2 auf dem Handy: eine Etappe pro Ansicht. Texte aus grafik_texte.daten und ki_basics.skizze_daten. #}
+{% set g = grafik_texte.daten %}{% set k = ki_basics.skizze_daten %}
+{% macro modell(farbe, schloss) %}{% set f = '#fde6c0' if farbe == 'amber' else '#dce9ff' %}{% set r = '#a35f07' if farbe == 'amber' else '#2d5fd4' %}<svg aria-hidden="true" width="120" height="88" viewBox="0 -12 120 88"><rect x="2" y="2" width="116" height="72" rx="8" fill="{{ f }}" stroke="#0e0e0e" stroke-width="2.5"/>{% for y in [38, 50, 30, 53, 41, 33] %}<line x1="{{ 18 + loop.index0 * 17 }}" x2="{{ 18 + loop.index0 * 17 }}" y1="14" y2="62" stroke="#0e0e0e" stroke-width="2" stroke-linecap="round"/><rect x="{{ 11 + loop.index0 * 17 }}" y="{{ y - 4 }}" width="14" height="9" rx="2" fill="{{ r }}" stroke="#0e0e0e" stroke-width="1.5"/>{% endfor %}{% if schloss %}<path d="M95 1 v-5 a6 6 0 0 1 12 0 v5" fill="none" stroke="#0e0e0e" stroke-width="2.5"/><rect x="90" y="1" width="22" height="16" rx="3" fill="#fff" stroke="#0e0e0e" stroke-width="2"/>{% endif %}</svg>{% endmacro %}
+{% macro stapel(mehr) %}<svg aria-hidden="true" width="76" height="76" viewBox="0 0 76 76">{% for w in [-7, 5, -3, 6, -5] %}<g transform="rotate({{ w }} 38 {{ 52 - loop.index0 * 7 }})"><rect x="8" y="{{ 34 - loop.index0 * 7 }}" width="60" height="36" rx="2" fill="{{ '#fde6c0' if mehr and loop.index0 > 2 else '#fff' }}" stroke="#0e0e0e" stroke-width="2"/><line x1="17" x2="59" y1="{{ 47 - loop.index0 * 7 }}" y2="{{ 47 - loop.index0 * 7 }}" stroke="#b8c2d8" stroke-width="2"/><line x1="17" x2="49" y1="{{ 57 - loop.index0 * 7 }}" y2="{{ 57 - loop.index0 * 7 }}" stroke="#b8c2d8" stroke-width="2"/></g>{% endfor %}</svg>{% endmacro %}
+{% macro pfeil(farbe) %}<svg aria-hidden="true" class="d2-pfeil" width="26" height="14" viewBox="0 0 26 14"><path d="M1 7 H21 M15 2 L22 7 L15 12" fill="none" stroke="{{ farbe or '#0e0e0e' }}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endmacro %}
+{% macro runter(farbe) %}<svg aria-hidden="true" width="14" height="24" viewBox="0 0 14 24"><path d="M7 1 V19 M2 14 L7 21 L12 14" fill="none" stroke="{{ farbe or '#0e0e0e' }}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endmacro %}
+{% macro training(titel, nr, datenText, z1, z2, fertig, farbe) %}
+<div class="d2-etappe d2-training{{ ' d2-amber' if farbe == 'amber' }}">
+<div class="d2-kopf"><span>{{ titel }}</span><span>{{ nr }} / 4</span></div>
+<div class="d2-zeile"><span class="d2-teil">{{ stapel(farbe == 'amber') }}<span class="d2-hand">{{ datenText }}</span></span>{{ pfeil() }}<span class="d2-teil">{{ modell(farbe, false) }}<span class="d2-hand">{{ g.modell_trainieren }}</span></span></div>
+{{ runter() }}
+<div class="d2-zeile"><span class="d2-karte d2-unscharf">{{ z1 }}<br>{{ z2 }}</span>{{ pfeil() }}<span class="d2-karte">{{ z1 }}<br>{{ z2 }}</span></div>
+<span class="d2-hand">{{ g.trainingsprozess }}</span>
+<span class="d2-hand d2-fertig">{{ fertig }}</span>
+</div>
+{% endmacro %}
+{% macro kopie(text, nr, farbe) %}
+<div class="d2-etappe d2-kopie{{ ' d2-amber' if farbe == 'amber' }}">
+<div class="d2-kopf"><span></span><span>{{ nr }} / 4</span></div>
+<span class="d2-teil">{{ modell(farbe, true) }}<span class="d2-hand d2-fertig">{{ text }}</span></span>
+</div>
+{% endmacro %}
+{% macro nutzung(titel, nr, farbe, schloss, fuss, fussPfeil) %}
+<div class="d2-etappe d2-nutzung">
+<div class="d2-kopf"><span>{{ titel }}</span><span>{{ nr }} / 4</span></div>
+<div class="d2-nutz">
+<div class="d2-zeile">
+<span class="d2-teil"><span class="d2-spalte">{% for i in [1, 2, 3] %}<svg aria-hidden="true" width="64" height="34" viewBox="0 0 64 34"><circle cx="14" cy="9" r="7" fill="#fff" stroke="#0e0e0e" stroke-width="2"/><path d="M1 33 a13 14 0 0 1 26 0 z" fill="#fff" stroke="#0e0e0e" stroke-width="2"/><rect x="34" y="8" width="28" height="20" rx="2" fill="#fff3b8" stroke="#0e0e0e" stroke-width="2"/></svg>{% endfor %}</span></span>
+{{ pfeil('#2d5fd4') }}
+<span class="d2-teil">{{ modell(farbe, schloss) }}</span>
+{{ pfeil() }}
+<span class="d2-teil"><span class="d2-spalte">{% for i in [1, 2, 3] %}<svg aria-hidden="true" width="30" height="34" viewBox="0 0 30 34"><rect x="1" y="7" width="28" height="20" rx="2" fill="#fff" stroke="#0e0e0e" stroke-width="2"/><line x1="6" x2="24" y1="14" y2="14" stroke="#0e0e0e" stroke-width="2"/><line x1="6" x2="18" y1="20" y2="20" stroke="#0e0e0e" stroke-width="2"/></svg>{% endfor %}</span></span>
+</div>
+<div class="d2-beschr"><span class="d2-hand d2-blau">{{ g.viele_eingaben }}</span><span class="d2-hand">{{ g.antworten }}</span></div>
+</div>
+{% if fuss %}<span class="d2-hand d2-fuss">{% if fussPfeil %}{{ runter('#a35f07') }}{% endif %}{{ fuss }}</span>{% endif %}
+</div>
+{% endmacro %}
+<div class="d2m" data-d2>
+<div class="d2-schalter" role="group">
+<button type="button" data-d2-fall="lab" aria-pressed="true">{{ k.schalter_entwickler }}</button>
+<button type="button" data-d2-fall="host" aria-pressed="false">{{ k.schalter_hoster }}</button>
+</div>
+<div data-d2-kopf="lab" class="d2-fall"><span class="d2-falltitel">{{ k.entwickler_titel }}</span><span>{{ k.entwickler_text }}</span></div>
+<div data-d2-kopf="host" class="d2-fall" hidden><span class="d2-falltitel">{{ k.hoster_titel }}</span><span>{{ k.hoster_text }}</span></div>
+<div aria-live="polite">
+<div data-d2-panel="lab-1">{{ training(g.training_v1, 1, g.daten, g.heute_gehe, g.ich_nach_hause, g.modell_v1_ist_fertig, 'blau') }}</div>
+<div data-d2-panel="lab-2" hidden>{{ nutzung(g.nutzung_v1, 2, 'blau', false, g.eingaben_und_antworten_werden_gespeichert, true) }}</div>
+<div data-d2-panel="lab-3" hidden>{{ training(g.training_v2, 3, g.mehr_daten, g.ich_gehe_heute, g.nach_paris, g.modell_v2_ist_fertig, 'amber') }}</div>
+<div data-d2-panel="lab-4" hidden>{{ nutzung(g.nutzung_v2, 4, 'amber', false, g.und_so_weiter_training_v3, false) }}</div>
+<div data-d2-panel="host-1" hidden>{{ kopie(g.kopie_von_modell_v1, 1, 'blau') }}</div>
+<div data-d2-panel="host-2" hidden>{{ nutzung(g.nutzung_v1, 2, 'blau', true, '', false) }}</div>
+<div data-d2-panel="host-3" hidden>{{ kopie(g.kopie_von_modell_v2, 3, 'amber') }}</div>
+<div data-d2-panel="host-4" hidden>{{ nutzung(g.nutzung_v2, 4, 'amber', true, '', false) }}</div>
+</div>
+<div class="d2-nav">
+<button type="button" data-d2-schritt="-1" disabled>← {{ k.zurueck }}</button>
+<button type="button" data-d2-schritt="1">{{ k.weiter }} →</button>
+</div>
+</div>

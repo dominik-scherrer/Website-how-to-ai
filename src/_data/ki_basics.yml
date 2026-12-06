@@ -21,6 +21,11 @@ skizze_daten:
   hoster_titel: Bei einem Hosting-Provider (Swisscom, OVHcloud, Infomaniak)
   hoster_text: Der Provider nutzt eine «Open Source»-Software, aber er entwickelt sie nicht weiter.
   erklaerung: Viele glauben, dass mit allem trainiert wird, was sie in eine KI eingeben. Trainieren kann aber nur, wer Modelle auch tatsächlich entwickelt. Ein Hosting-Anbieter betreibt ein fertiges Modell weiss aber in der Regel nicht, wie man ein KI Modell betreibt hat daher auch keinen Grund die Daten zu sammeln.
+  schalter_entwickler: OpenAI, Google etc.
+  schalter_hoster: Hosting-Provider
+  weiter: Weiter
+  zurueck: Zurück
 skizze_chatbot:
+  chip_llm: LLM
   titel: Was steckt hinter einem Chatbot?
   hinweis: Tipp auf ein Buzzword und schau, was sich im Chat ändert.
