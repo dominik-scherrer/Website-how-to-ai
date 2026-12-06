@@ -30,7 +30,9 @@ jobs:
       DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
       DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
       LFTP_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
-      # ftp = FTP mit erzwungener TLS-Verschlüsselung (Standard), sftp = SFTP über SSH
+      # ftp = FTP mit erzwungener TLS-Verschlüsselung (Standard)
+      # sftp = SFTP über SSH
+      # ftp-unverschluesselt = FTP ohne Verschlüsselung, nur wenn das Hosting nichts anderes anbietet
       DEPLOY_PROTOCOL: ${{ vars.DEPLOY_PROTOCOL || 'ftp' }}
       # Zielordner auf dem Server, relativ zum Startordner des FTP-Kontos
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '.' }}
@@ -66,18 +68,27 @@ jobs:
       - name: _site/ hochladen
         if: steps.config.outputs.ready == 'true'
         run: |
+          SSL_FORCE=true
+          SSL_ALLOW=true
+          SCHEME="$DEPLOY_PROTOCOL"
           case "$DEPLOY_PROTOCOL" in
             ftp|sftp) ;;
-            *) echo "::error::DEPLOY_PROTOCOL muss ftp oder sftp sein."; exit 1 ;;
+            ftp-unverschluesselt)
+              echo "::warning::Upload über FTP ohne Verschlüsselung: Das Passwort wird im Klartext übertragen."
+              SSL_FORCE=false
+              SSL_ALLOW=false
+              SCHEME=ftp ;;
+            *) echo "::error::DEPLOY_PROTOCOL muss ftp, sftp oder ftp-unverschluesselt sein."; exit 1 ;;
           esac
           lftp -c "
             set cmd:fail-exit yes;
             set net:max-retries 2;
             set net:timeout 30;
-            set ftp:ssl-force true;
+            set ftp:ssl-allow $SSL_ALLOW;
+            set ftp:ssl-force $SSL_FORCE;
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate yes;
             set sftp:auto-confirm yes;
-            open --env-password -u \"$DEPLOY_USER\" \"$DEPLOY_PROTOCOL://$DEPLOY_HOST\";
+            open --env-password -u \"$DEPLOY_USER\" \"$SCHEME://$DEPLOY_HOST\";
             mirror --reverse --verbose --parallel=4 _site/ \"$DEPLOY_PATH\";
           "
