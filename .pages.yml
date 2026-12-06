@@ -1,0 +1,665 @@
+# Konfiguration für Pages CMS (https://pagescms.org)
+media:
+  input: src/assets/img
+  output: assets/img
+content:
+- name: startseite
+  label: Startseite
+  type: file
+  path: src/_data/startseite.yml
+  fields:
+  - name: seo
+    label: Suchmaschinen
+    type: object
+    fields:
+    - name: titel
+      label: Titel im Browser-Tab
+      type: string
+    - name: beschreibung
+      label: Beschreibung für Suchmaschinen
+      type: text
+  - name: navigation
+    label: Navigation
+    type: object
+    fields:
+    - name: angebot
+      label: Angebot
+      type: string
+    - name: projekte
+      label: Projekte
+      type: string
+    - name: skizzen
+      label: KI-Skizzen
+      type: string
+    - name: ueber
+      label: Über mich
+      type: string
+    - name: kontakt
+      label: Kontakt
+      type: string
+  - name: hero
+    label: Einstieg oben
+    type: object
+    fields:
+    - name: titel_anfang
+      label: Titel, Anfang
+      type: string
+    - name: titel_hervorgehoben
+      label: Titel, blau hervorgehoben
+      type: string
+    - name: titel_ende
+      label: Titel, Ende
+      type: string
+    - name: text
+      label: Einleitung
+      type: text
+    - name: frage
+      label: Frage über dem Schalter
+      type: string
+    - name: orientierung
+      label: Schalter «Ich verstehe zu wenig von KI»
+      type: object
+      fields:
+      - name: knopf
+        label: Knopf
+        type: string
+      - name: text
+        label: Text
+        type: text
+      - name: link
+        label: Link zu den Skizzen
+        type: string
+    - name: projekt
+      label: Schalter «Ich habe ein Projekt»
+      type: object
+      fields:
+      - name: knopf
+        label: Knopf
+        type: string
+      - name: text
+        label: Text
+        type: text
+      - name: link_projekte
+        label: Link zu den Projekten
+        type: string
+      - name: link_kontakt
+        label: Link zum Kontakt
+        type: string
+  - name: angebot
+    label: Angebot
+    type: object
+    fields:
+    - name: titel
+      label: Titel
+      type: string
+    - name: einladung_bild
+      label: Einladung, Bild
+      type: image
+    - name: einladung_stichwort
+      label: Einladung, Stichwort
+      type: string
+    - name: einladung_text
+      label: Einladung, Text
+      type: text
+    - name: orientierung
+      label: 'Karte 1: Orientierung'
+      type: object
+      fields:
+      - name: titel
+        label: Titel
+        type: string
+      - name: text
+        label: Text
+        type: text
+      - name: punkte
+        label: Punkte
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.stichwort}'
+        fields:
+        - name: stichwort
+          label: Stichwort
+          type: string
+        - name: text
+          label: Text
+          type: text
+    - name: projekte
+      label: 'Karte 2: Projekte'
+      type: object
+      fields:
+      - name: titel
+        label: Titel
+        type: string
+      - name: text
+        label: Text
+        type: text
+      - name: punkte
+        label: Punkte
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.stichwort}'
+        fields:
+        - name: stichwort
+          label: Stichwort
+          type: string
+        - name: text
+          label: Text
+          type: text
+  - name: projekte
+    label: Erfahrungen
+    type: object
+    fields:
+    - name: titel_anfang
+      label: Titel, Anfang
+      type: string
+    - name: titel_hervorgehoben
+      label: Titel, blau hervorgehoben
+      type: string
+    - name: liste
+      label: Projekte
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.kurztitel}'
+      fields:
+      - name: kurztitel
+        label: Kurztitel in der Liste links
+        type: string
+      - name: titel
+        label: Titel der Karte
+        type: string
+      - name: rolle
+        label: Meine Rolle
+        type: string
+      - name: text
+        label: Beschreibung
+        type: text
+      - name: etappen
+        label: Etappen (leer lassen für keine Leiste)
+        type: string
+        list: true
+      - name: aktuelle_etappe
+        label: Aktuelle Etappe (Nummer ab 1)
+        type: number
+    - name: knopf_zurueck
+      label: Knopf zurück
+      type: string
+    - name: knopf_weiter
+      label: Knopf weiter
+      type: string
+  - name: skizzen
+    label: Hinweis auf die Skizzen
+    type: object
+    fields:
+    - name: titel
+      label: Titel
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: karte_1
+      label: Karte 1
+      type: object
+      fields:
+      - name: titel
+        label: Titel
+        type: string
+      - name: text
+        label: Text
+        type: text
+    - name: link
+      label: Linktext auf den Karten
+      type: string
+    - name: karte_2
+      label: Karte 2
+      type: object
+      fields:
+      - name: titel
+        label: Titel
+        type: string
+      - name: text
+        label: Text
+        type: text
+    - name: link
+      label: Linktext auf den Karten
+      type: string
+    - name: karte_3
+      label: Karte 3
+      type: object
+      fields:
+      - name: titel
+        label: Titel
+        type: string
+      - name: text
+        label: Text
+        type: text
+    - name: link
+      label: Linktext auf den Karten
+      type: string
+  - name: ueber
+    label: Über mich
+    type: object
+    fields:
+    - name: foto
+      label: Foto
+      type: image
+    - name: titel
+      label: Titel
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: zitat
+      label: Zitat
+      type: text
+    - name: ausbildung
+      label: Ausbildung
+      type: string
+      list: true
+  - name: kontakt
+    label: Kontakt
+    type: object
+    fields:
+    - name: titel
+      label: Titel
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: feld_nachricht
+      label: Beschriftung Nachricht
+      type: string
+    - name: feld_name
+      label: Beschriftung Name
+      type: string
+    - name: feld_kontakt
+      label: Beschriftung E-Mail oder Telefon
+      type: string
+    - name: knopf
+      label: Knopf
+      type: string
+    - name: email
+      label: E-Mail-Adresse
+      type: string
+  - name: fusszeile
+    label: Fusszeile
+    type: object
+    fields:
+    - name: ort
+      label: Ort
+      type: string
+    - name: impressum
+      label: Linktext Impressum
+      type: string
+- name: ki_basics
+  label: KI-Basics
+  type: file
+  path: src/_data/ki_basics.yml
+  fields:
+  - name: seo
+    label: Suchmaschinen
+    type: object
+    fields:
+    - name: titel
+      label: Titel im Browser-Tab
+      type: string
+    - name: beschreibung
+      label: Beschreibung für Suchmaschinen
+      type: text
+  - name: kopf
+    label: Kopf der Seite
+    type: object
+    fields:
+    - name: zurueck
+      label: Link zurück
+      type: string
+    - name: titel_anfang
+      label: Titel, Anfang
+      type: string
+    - name: titel_hervorgehoben
+      label: Titel, blau hervorgehoben
+      type: string
+    - name: bild
+      label: Illustration oben
+      type: image
+  - name: abschluss
+    label: Abschluss
+    type: object
+    fields:
+    - name: bild
+      label: Illustration unten
+      type: image
+    - name: titel
+      label: Titel
+      type: string
+    - name: text
+      label: Text
+      type: text
+    - name: knopf
+      label: Knopf
+      type: string
+  - name: skizze_zufall
+    label: 'Skizze 1: Zufall'
+    type: object
+    fields:
+    - name: titel
+      label: Titel
+      type: string
+    - name: erklaerung
+      label: Erklärung unter der Skizze
+      type: text
+  - name: skizze_daten
+    label: 'Skizze 2: Daten'
+    type: object
+    fields:
+    - name: titel
+      label: Titel
+      type: string
+    - name: entwickler_titel
+      label: Obere Grafik, Titel
+      type: string
+    - name: entwickler_text
+      label: Obere Grafik, Untertitel
+      type: string
+    - name: hoster_titel
+      label: Untere Grafik, Titel
+      type: string
+    - name: hoster_text
+      label: Untere Grafik, Untertitel
+      type: string
+    - name: erklaerung
+      label: Erklärung unter der Skizze
+      type: text
+  - name: skizze_chatbot
+    label: 'Skizze 3: Chatbot'
+    type: object
+    fields:
+    - name: titel
+      label: Titel
+      type: string
+    - name: hinweis
+      label: Hinweis unter dem Titel
+      type: string
+- name: grafik_texte
+  label: Texte in den Grafiken
+  type: file
+  path: src/_data/grafik_texte.yml
+  fields:
+  - name: zufall
+    label: 'Skizze 1: Zufall'
+    type: object
+    fields:
+    - name: heute_gehe_ich_nach
+      label: Heute gehe ich nach
+      type: string
+    - name: wuerfeln
+      label: Würfeln
+      type: string
+    - name: immer_das_wahrscheinlichste_wort
+      label: Immer das wahrscheinlichste Wort
+      type: string
+    - name: berlin
+      label: Berlin
+      type: string
+    - name: t_40
+      label: 40 %
+      type: string
+    - name: fuer_eine_konferenz
+      label: ↳ … für eine Konferenz.
+      type: string
+    - name: paris
+      label: Paris
+      type: string
+    - name: t_30
+      label: 30 %
+      type: string
+    - name: und_besuche_den_eiffelturm
+      label: ↳ … und besuche den Eiffelturm.
+      type: string
+    - name: zuerich
+      label: Zürich
+      type: string
+    - name: t_18
+      label: 18 %
+      type: string
+    - name: und_springe_in_den_see
+      label: ↳ … und springe in den See.
+      type: string
+    - name: hause
+      label: Hause
+      type: string
+    - name: t_12
+      label: 12 %
+      type: string
+    - name: und_freue_mich_auf_mein
+      label: ↳ … und freue mich auf mein eigenes Bett.
+      type: string
+  - name: daten
+    label: 'Skizze 2: Daten'
+    type: object
+    fields:
+    - name: training_v1
+      label: Training V1
+      type: string
+    - name: daten
+      label: Daten
+      type: string
+    - name: modell_trainieren
+      label: Modell trainieren
+      type: string
+    - name: heute_gehe
+      label: Heute gehe
+      type: string
+    - name: ich_nach_hause
+      label: ich nach Hause.
+      type: string
+    - name: trainingsprozess
+      label: Trainingsprozess
+      type: string
+    - name: nutzung_v1
+      label: Nutzung V1
+      type: string
+    - name: viele_eingaben
+      label: viele Eingaben
+      type: string
+    - name: antworten
+      label: Antworten
+      type: string
+    - name: modell_v1_ist_fertig
+      label: Modell V1 ist fertig
+      type: string
+    - name: training_v2
+      label: Training V2
+      type: string
+    - name: mehr_daten
+      label: mehr Daten
+      type: string
+    - name: ich_gehe_heute
+      label: Ich gehe heute
+      type: string
+    - name: nach_paris
+      label: nach Paris.
+      type: string
+    - name: nutzung_v2
+      label: Nutzung V2
+      type: string
+    - name: modell_v2_ist_fertig
+      label: Modell V2 ist fertig
+      type: string
+    - name: eingaben_und_antworten_werden_gespeichert
+      label: Eingaben und Antworten werden gespeichert
+      type: string
+    - name: und_so_weiter_training_v3
+      label: '↓ und so weiter: Training V3'
+      type: string
+    - name: kopie_von_modell_v1
+      label: Kopie von Modell V1
+      type: string
+    - name: kopie_von_modell_v2
+      label: Kopie von Modell V2
+      type: string
+  - name: chatbot
+    label: 'Skizze 3: Chatbot'
+    type: object
+    fields:
+    - name: die_anwendung
+      label: die Anwendung
+      type: string
+    - name: rag
+      label: RAG
+      type: string
+    - name: flyer
+      label: Flyer
+      type: string
+    - name: spesenreglement
+      label: Spesenreglement
+      type: string
+    - name: kap_4_2
+      label: Kap. 4.2
+      type: string
+    - name: chat
+      label: chat
+      type: string
+    - name: agent
+      label: Agent
+      type: string
+    - name: wie_viel_spesen_gibt_es
+      label: Wie viel Spesen gibt es bei uns für ein Mittagessen?
+      type: string
+    - name: ueblich_sind_chf_30_pro
+      label: Üblich sind CHF 30 pro Mahlzeit.
+      type: string
+    - name: klingt_plausibel_ist_aber_geraten
+      label: Klingt plausibel, ist aber geraten. Das Modell kennt euer Reglement ni
+      type: string
+    - name: mistral_x
+      label: Mistral X ▾
+      type: string
+    - name: llm
+      label: ↑ LLM
+      type: string
+    - name: tool
+      label: Tool
+      type: string
+    - name: mcp
+      label: MCP
+      type: string
+    - name: mail
+      label: ✉ Mail
+      type: string
+    - name: sprachmodell_llm
+      label: Sprachmodell (LLM)
+      type: string
+    - name: das_modell_hinter_dem_chat
+      label: Das Modell hinter dem Chat. Es hat aus sehr viel Text gelernt, welches
+      type: string
+    - name: worauf_achten
+      label: worauf achten
+      type: string
+    - name: es_weiss_nichts_ueber_deine
+      label: Es weiss nichts über deine Organisation, solange du es ihm nicht mitgi
+      type: string
+    - name: spesenreglement_kap_4_2
+      label: 'Spesenreglement, Kap. 4.2:'
+      type: string
+    - name: fuer_ein_mittagessen_werden_pauschal
+      label: «Für ein Mittagessen werden pauschal CHF 25 vergütet.»
+      type: string
+    - name: laut_spesenreglement_kapitel_4_2
+      label: Laut Spesenreglement, Kapitel 4.2, sind es pauschal CHF 25.
+      type: string
+    - name: die_stelle_aus_dem_dokument
+      label: Die Stelle aus dem Dokument wird vor der Antwort in den Chat eingefügt
+      type: string
+    - name: das_modell_bekommt_vor_der
+      label: Das Modell bekommt vor der Antwort die passenden Stellen aus euren eig
+      type: string
+    - name: die_qualitaet_haengt_an_der
+      label: Die Qualität hängt an der Suche. Findet sie die falsche Stelle, antwor
+      type: string
+    - name: was_sind_8_1_von
+      label: Was sind 8.1 % von CHF 4'350?
+      type: string
+    - name: rechner
+      label: 'Rechner:'
+      type: string
+    - name: t_4350_0_081
+      label: 4350 × 0.081
+      type: string
+    - name: ergebnis
+      label: 'Ergebnis:'
+      type: string
+    - name: t_352_35
+      label: '352.35'
+      type: string
+    - name: das_sind_chf_352_35
+      label: Das sind CHF 352.35.
+      type: string
+    - name: das_modell_schreibt_die_rechnung
+      label: Das Modell schreibt die Rechnung, der Rechner liefert das Ergebnis.
+      type: string
+    - name: ein_werkzeug_das_das_modell
+      label: Ein Werkzeug, das das Modell aufrufen kann, statt selbst zu raten. Rec
+      type: string
+    - name: das_modell_entscheidet_selbst_wann
+      label: Das Modell entscheidet selbst, wann es ein Werkzeug nimmt. Teste, ob e
+      type: string
+    - name: hat_frau_meier_auf_meine
+      label: Hat Frau Meier auf meine Mail geantwortet?
+      type: string
+    - name: mail_suche
+      label: 'Mail, Suche:'
+      type: string
+    - name: von_meier_ungelesen
+      label: von Meier, ungelesen
+      type: string
+    - name: t_1_mail_heute_09_14
+      label: '1 Mail, heute 09:14: «Donnerstag passt mir gut.»'
+      type: string
+    - name: ja_heute_um_09_14
+      label: Ja, heute um 09:14. Ihr passt der Donnerstag.
+      type: string
+    - name: ohne_diesen_anschluss_sieht_das
+      label: Ohne diesen Anschluss sieht das Modell dein Postfach nicht.
+      type: string
+    - name: ein_standard_ueber_den_ki
+      label: Ein Standard, über den KI-Assistenten an Programme und Daten angeschlo
+      type: string
+    - name: jede_steckdose_ist_auch_ein
+      label: 'Jede Steckdose ist auch ein Zugang. Berechtigungen gehören von Anfang '
+      type: string
+    - name: finde_einen_termin_mit_frau
+      label: Finde einen Termin mit Frau Meier und rechne die Reisespesen aus.
+      type: string
+    - name: mail_2
+      label: 'Mail:'
+      type: string
+    - name: donnerstag_14_uhr_in_bern
+      label: «Donnerstag, 14 Uhr in Bern passt mir.»
+      type: string
+    - name: spesenreglement_kap_3_1
+      label: 'Spesenreglement, Kap. 3.1:'
+      type: string
+    - name: bahnreisen_2_klasse_halbtax
+      label: «Bahnreisen 2. Klasse, Halbtax.»
+      type: string
+    - name: t_2_30_50_61_00
+      label: 2 × 30.50 = 61.00
+      type: string
+    - name: donnerstag_um_14_uhr_passt
+      label: Donnerstag um 14 Uhr passt. Die Spesen betragen CHF 61.
+      type: string
+    - name: mehrere_schritte_und_werkzeuge_hintereinan
+      label: Mehrere Schritte und Werkzeuge hintereinander, ohne dass du dazwischen
+      type: string
+    - name: ein_modell_das_nicht_nur
+      label: Ein Modell, das nicht nur antwortet, sondern selbst Schritte plant und
+      type: string
+    - name: klar_festlegen_was_der_agent
+      label: Klar festlegen, was der Agent darf, und jeden schreibenden Schritt pro
+      type: string

@@ -1,13 +1,17 @@
 name: Deploy auf Infomaniak
 
-# Lädt den Ordner site/ auf das Infomaniak-Hosting, sobald sich auf main etwas daran ändert.
+# Baut die Website mit Eleventy und lädt den Ordner _site/ auf das Infomaniak-Hosting,
+# sobald sich auf main etwas am Inhalt oder an den Vorlagen ändert.
 # Einrichtung der Zugangsdaten: siehe README.md, Abschnitt «Deployment».
 
 on:
   push:
     branches: [main]
     paths:
-      - "site/**"
+      - "src/**"
+      - "eleventy.config.cjs"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
@@ -34,6 +38,17 @@ jobs:
       - name: Repository auschecken
         uses: actions/checkout@v4
 
+      - name: Node einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Website bauen
+        run: |
+          npm ci
+          npm run build
+
       - name: Zugangsdaten prüfen
         id: config
         run: |
@@ -48,7 +63,7 @@ jobs:
         if: steps.config.outputs.ready == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: site/ hochladen
+      - name: _site/ hochladen
         if: steps.config.outputs.ready == 'true'
         run: |
           case "$DEPLOY_PROTOCOL" in
@@ -64,5 +79,5 @@ jobs:
             set ssl:verify-certificate yes;
             set sftp:auto-confirm yes;
             open --env-password -u \"$DEPLOY_USER\" \"$DEPLOY_PROTOCOL://$DEPLOY_HOST\";
-            mirror --reverse --verbose --parallel=4 site/ \"$DEPLOY_PATH\";
+            mirror --reverse --verbose --parallel=4 _site/ \"$DEPLOY_PATH\";
           "

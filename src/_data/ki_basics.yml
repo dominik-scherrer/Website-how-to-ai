@@ -1,0 +1,26 @@
+seo:
+  titel: KI-Basics einfach erklärt · how to ai
+  beschreibung: 'Drei Skizzen zu KI: warum Sprachmodelle nicht vorhersehbar sind, was mit deinen Daten passiert und was hinter einem Chatbot steckt.'
+kopf:
+  zurueck: Zurück zur Startseite
+  titel_anfang: KI-Basics
+  titel_hervorgehoben: einfach erklärt.
+  bild: assets/img/illustration-whiteboard.jpg
+abschluss:
+  bild: assets/img/illustration-kaffee.jpg
+  titel: Dir fehlt ein Thema?
+  text: Melde dich bei mir, und ich versuche etwas Passendes zu erstellen.
+  knopf: Schreib mir
+skizze_zufall:
+  titel: Warum sagen alle, KI ist nicht vorhersehbar?
+  erklaerung: Ein Sprachmodell wählt das nächste Wort zufällig aufgrund seiner statistischen Wahrscheinlichkeit aus. Darum bekommst du auf dieselbe Frage nicht immer dieselbe Antwort. Ob ich nach Paris oder nach Hause gehe hat für den weiteren Textverlauf einen entscheidenden Einfluss.
+skizze_daten:
+  titel: Wie sicher sind meine Daten?
+  entwickler_titel: Bei OpenAI, Google, MoonshotAI etc.
+  entwickler_text: Es entwickelt Modelle und trainiert laufend das nächste.
+  hoster_titel: Bei einem Hosting-Provider (Swisscom, OVHcloud, Infomaniak)
+  hoster_text: Der Provider nutzt eine «Open Source»-Software, aber er entwickelt sie nicht weiter.
+  erklaerung: Viele glauben, dass mit allem trainiert wird, was sie in eine KI eingeben. Trainieren kann aber nur, wer Modelle auch tatsächlich entwickelt. Ein Hosting-Anbieter betreibt ein fertiges Modell weiss aber in der Regel nicht, wie man ein KI Modell betreibt hat daher auch keinen Grund die Daten zu sammeln.
+skizze_chatbot:
+  titel: Was steckt hinter einem Chatbot?
+  hinweis: Tipp auf ein Buzzword und schau, was sich im Chat ändert.
